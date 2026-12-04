@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perks and Benefits at Esri</title>
+<style>
+  :root {
+    --ink: #1f2a2e;
+    --muted: #5d6b70;
+    --bg: #f3f6f6;
+    --card: #ffffff;
+    --line: #dbe4e5;
+    --accent: #1f7a78;
+    --accent-dark: #145856;
+    --accent-soft: #e2f1f0;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+    color: #fff;
+    text-align: center;
+    padding: 64px 24px 72px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  main {
+    max-width: 980px;
+    margin: -36px auto 64px;
+    padding: 0 20px;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 14px;
+  }
+  .toggle-all {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 18px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    transition: background .15s, border-color .15s;
+  }
+  .toggle-all:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 3px rgba(20, 60, 60, .06);
+    overflow: hidden;
+    transition: box-shadow .2s, border-color .2s;
+  }
+  .card.open {
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(20, 60, 60, .10);
+  }
+
+  .card-header { margin: 0; }
+
+  .card-button {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 18px 20px;
+    cursor: pointer;
+  }
+  .card-button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+    border-radius: var(--radius);
+  }
+
+  .icon {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    display: grid;
+    place-items: center;
+    transition: background .2s, color .2s;
+  }
+  .card.open .icon { background: var(--accent); color: #fff; }
+  .icon svg { width: 24px; height: 24px; }
+
+  .title-wrap { flex: 1; min-width: 0; }
+  .title { display: block; font-size: 1.05rem; font-weight: 700; }
+  .count { display: block; font-size: 0.82rem; color: var(--muted); }
+
+  .chevron {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    transition: transform .3s ease, background .2s, color .2s, border-color .2s;
+  }
+  .chevron svg { width: 14px; height: 14px; }
+  .card:hover .chevron { border-color: var(--accent); color: var(--accent); }
+  .card.open .chevron {
+    transform: rotate(180deg);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* smooth open/close without measuring heights */
+  .panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .3s ease;
+  }
+  .card.open .panel { grid-template-rows: 1fr; }
+  .panel-inner { overflow: hidden; }
+
+  .benefits {
+    list-style: none;
+    margin: 0;
+    padding: 4px 20px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .benefits li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.9rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 13px 6px 10px;
+  }
+  .benefits li::before {
+    content: "";
+    flex: none;
+    width: 14px;
+    height: 14px;
+    background: var(--accent);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel, .chevron, .card, .icon { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Perks and Benefits at Esri</h1>
+</header>
+
+<main>
+  <div class="toolbar">
+    <button class="toggle-all" id="toggleAll" type="button">Expand all</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<script>
+  // Edit the content here. Each icon is an inline SVG path set.
+  const categories = [
+    {
+      title: "Health and Wellness",
+      icon: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
+      items: ["Health Insurance", "Dental Insurance", "Vision Insurance", "FSA", "Life Insurance",
+              "Short-Term Disability", "Long-Term Disability", "On-Site Gym", "Pet Insurance", "Mental Health Benefits"]
+    },
+    {
+      title: "Work Flexibility",
+      icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      items: ["Flexible Work Hours", "Remote Work Opportunities", "Hybrid Work Opportunities"]
+    },
+    {
+      title: "Vacation and Time Off",
+      icon: '<path d="M3 12a9 9 0 0 1 18 0H3z"/><path d="M12 12v6a2 2 0 0 0 4 0"/><path d="M12 3V2"/>',
+      items: ["Paid Vacation", "Paid Holidays", "Personal/Sick Days", "Leave of Absence"]
+    },
+    {
+      title: "Financial and Retirement",
+      icon: '<circle cx="12" cy="12" r="9"/><path d="M12 6.5v11"/><path d="M15 9.5c0-1-1.3-1.7-3-1.7s-3 .7-3 1.9 1.3 1.6 3 2 3 .9 3 2.1-1.3 1.9-3 1.9-3-.8-3-1.9"/>',
+      items: ["401(k) With Company Matching", "Relocation Assistance", "Profit Sharing"]
+    },
+    {
+      title: "Office Life and Perks",
+      icon: '<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/>',
+      items: ["Commuter Benefits Program", "Casual Dress", "On-Site Cafeteria", "Holiday Events", "Company Outings"]
+    },
+    {
+      title: "Professional Development",
+      icon: '<path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/>',
+      items: ["Tuition Reimbursement", "Promote from Within", "Access to Online Courses", "Leadership Training Program",
+              "Lunch and Learns", "Internship Program", "Work Visa Sponsorship"]
+    },
+    {
+      title: "Diversity And Inclusion",
+      icon: '<path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="7" r="4"/><path d="M21 20v-1a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
+      items: ["Diversity, Equity, and Inclusion Program", "Employee Resource Groups (ERG)", "Founder led"]
+    }
+  ];
+
+  const grid = document.getElementById("grid");
+  const toggleAll = document.getElementById("toggleAll");
+
+  categories.forEach((cat, i) => {
+    const card = document.createElement("section");
+    card.className = "card";
+
+    card.innerHTML = `
+      <h2 class="card-header">
+        <button class="card-button" type="button" id="btn-${i}" aria-expanded="false" aria-controls="panel-${i}">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${cat.icon}</svg></span>
+          <span class="title-wrap">
+            <span class="title">${cat.title}</span>
+            <span class="count">${cat.items.length} benefits</span>
+          </span>
+          <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+      </h2>
+      <div class="panel" id="panel-${i}" role="region" aria-labelledby="btn-${i}">
+        <div class="panel-inner">
+          <ul class="benefits">${cat.items.map(t => `<li>${t}</li>`).join("")}</ul>
+        </div>
+      </div>`;
+
+    card.querySelector(".card-button").addEventListener("click", () => {
+      setOpen(card, !card.classList.contains("open"));
+      syncToggleAll();
+    });
+
+    grid.appendChild(card);
+  });
+
+  function setOpen(card, open) {
+    card.classList.toggle("open", open);
+    card.querySelector(".card-button").setAttribute("aria-expanded", String(open));
+  }
+
+  function syncToggleAll() {
+    const cards = [...grid.children];
+    toggleAll.textContent = cards.every(c => c.classList.contains("open")) ? "Collapse all" : "Expand all";
+  }
+
+  toggleAll.addEventListener("click", () => {
+    const cards = [...grid.children];
+    const openAll = !cards.every(c => c.classList.contains("open"));
+    cards.forEach(c => setOpen(c, openAll));
+    syncToggleAll();
+  });
+
+  // Start with the first section open
+  setOpen(grid.children[0], true);
+</script>
+</body>
+</html>
